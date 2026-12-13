@@ -1,0 +1,6 @@
+s = open("index.html", "r", encoding="utf-8").read()
+s = s.replace("justify-content:flex-end;", "justify-content:space-between;")
+s = s.replace('<div class="vb" id="cb" onclick="tgC()">CALENDAR</div>\n  ', '<div class="vb" id="cb" onclick="tgC()">CALENDAR</div><div style="display:flex;gap:1.5vw;align-items:center">')
+s = s.replace('<div class="vb" id="vb" onclick="btn()">BRIEFING</div>\n</div>', '<div class="vb" id="vb" onclick="btn()">BRIEFING</div></div>\n</div>')
+open("index.html", "w", encoding="utf-8").write(s)
+print("LEFT ALIGN OK!")

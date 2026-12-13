@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+body{background:#000;color:#ebebeb;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:98vh;margin:0;overflow:hidden}
+.b{display:flex;gap:2.5vw}
+.c{position:relative;width:45vw;height:40vw;font-size:27.5vw;font-weight:700;-webkit-perspective:800px;perspective:800px}
+.h,.f{position:absolute;left:0;width:45vw;height:20vw;overflow:hidden;background:#18181a;text-align:center}
+.t,.ft{top:0;border-radius:3.8vw 3.8vw 0 0;border-bottom:1.5px solid #000}
+.bt,.fb{bottom:0;border-radius:0 0 3.8vw 3.8vw;border-top:1.5px solid #000}
+.t i,.ft i{display:block;font-style:normal;height:40vw;line-height:40vw}
+.bt i,.fb i{display:block;font-style:normal;height:40vw;line-height:40vw;-webkit-transform:translateY(-20vw);transform:translateY(-20vw)}
+.f{z-index:2;display:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ft{-webkit-transform-origin:center bottom;transform-origin:center bottom}
+.fb{-webkit-transform-origin:center top;transform-origin:center top;-webkit-transform:rotateX(90deg);transform:rotateX(90deg)}
+.on .f{display:block}
+.on .ft{-webkit-animation:a 1.2s ease-in forwards;animation:a 1.2s ease-in forwards}
+.on .fb{-webkit-animation:b 1.2s ease-out 1.2s forwards;animation:b 1.2s ease-out 1.2s forwards}
+@-webkit-keyframes a{to{-webkit-transform:rotateX(-90deg)}}
+@keyframes a{to{transform:rotateX(-90deg)}}
+@-webkit-keyframes b{to{-webkit-transform:rotateX(0deg)}}
+@keyframes b{to{transform:rotateX(0deg)}}
+.ap{position:absolute;top:2.6vw;left:3vw;font-size:3.6vw;color:#a0a0a5;z-index:5}
+.dt{margin-top:4vh;font-size:4.4vw;color:#a0a0a5;line-height:1}
+.vr{width:92.5vw;margin:2.2vw 0;display:flex;justify-content:flex-end;gap:1.5vw;align-items:center}
+.vb{background:#18181a;color:#96969b;padding:0.7vw 2.2vw;border-radius:1.4vw;font-size:2.6vw;letter-spacing:1px}
+.sub{margin:0;display:flex;gap:2.5vw;align-items:center;font-size:4.3vw;color:#c8c8cd;line-height:1}
+.dd{background:#202024;color:#ff9f0a;padding:0.7vw 2.4vw;border-radius:1.6vw;font-weight:700}
+.pf{position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;z-index:20;display:none;justify-content:center;align-items:center}
+.pf img{-webkit-transform:translateZ(0);transform:translateZ(0);max-width:100vw;max-height:100vh;object-fit:contain;transition:opacity 1s}
+.mc{position:fixed;bottom:3vh;right:4vw;font-size:5vw;font-weight:700;color:rgba(255,255,255,0.85);text-shadow:0 2px 10px #000;z-index:25}
+.pb{position:fixed;top:3vh;left:4vw;background:rgba(40,40,45,0.7);color:#dcdce1;padding:1.2vw 2.5vw;border-radius:1.5vw;font-size:3vw;z-index:25}
+.md{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.85);z-index:30;display:none;justify-content:center;align-items:center}
+.mbx{background:#1c1c20;padding:4vw 5vw;border-radius:3vw;display:flex;flex-direction:column;align-items:center;gap:3vw}
+.sel{display:flex;gap:1.5vw;align-items:center;font-size:4.5vw}
+select,input[type=text]{background:#2c2c30;color:#fff;border:none;padding:1.5vw 2.5vw;border-radius:1.5vw;font-size:4vw;font-weight:700;text-align:center}
+.ok{background:#ff9f0a;color:#000;padding:1.5vw 6vw;border-radius:1.5vw;font-size:3.5vw;font-weight:700}
+</style>
+</head>
+<body>
+<div class="b">
+  <div class="c" id="hc"><span class="ap" id="ap"></span><div class="h t"><i id="ht"></i></div><div class="h bt"><i id="hb"></i></div><div class="f ft"><i id="hft"></i></div><div class="f fb"><i id="hfb"></i></div></div>
+  <div class="c" id="mc"><div class="h t"><i id="mt"></i></div><div class="h bt"><i id="mb"></i></div><div class="f ft"><i id="mft"></i></div><div class="f fb"><i id="mfb"></i></div></div>
+</div>
+<div class="dt" id="dt"></div>
+<div class="vr">
+  <div class="vb" onclick="tg()">PHOTO</div>
+  <div class="vb" id="tb" onclick="opM()">07:00</div>
+  <div class="vb" id="vb" onclick="btn()">BRIEFING</div>
+</div>
+<div class="sub" onclick="opD()">
+  <span class="dd" id="dd"></span>
+  <span id="mm">2027 NEW YEAR - GOOD DAY</span>
+</div>
+<div class="pf" id="pf" onclick="tg()">
+  <img id="im">
+  <div class="pb" onclick="event.stopPropagation();fi.value='';fi.click()">CHANGE</div>
+  <div class="mc" id="sc"></div>
+</div>
+<div class="md" id="mdw">
+  <div class="mbx">
+    <div class="sel"><select id="sh"></select><span>:</span><select id="sm"></select></div>
+    <div class="ok" onclick="svM()">OK</div>
+  </div>
+</div>
+<div class="md" id="mdd">
+  <div class="mbx">
+    <div class="sel"><select id="dy"></select><select id="dm"></select><select id="dd2"></select></div>
+    <input type="text" id="itx">
+    <div class="ok" onclick="svD()">OK</div>
+  </div>
+</div>
+<input type="file" id="fi" accept="image/*" multiple style="display:none" onchange="ld(this.files)">
+<script>
+var lh=0,lm=0,ps=[],ix=0,md=0,sp=0,wt="",ac=null,tm=null,pt=null,pl=0,ah=7,am=0,ty=2027,tmo=1,tda=1,nt=[330,294,262,247,220,196,220,247,330,392,440,392,349,330,294,330],ni=0;
+function mkO(el,s,e){for(var i=s;i<=e;i++){var o=document.createElement("option");o.value=i;o.text=(i<10?"0":"")+i;el.appendChild(o)}}
+mkO(sh,0,23);mkO(sm,0,59);mkO(dy,2026,2035);mkO(dm,1,12);mkO(dd2,1,31);
+try{
+  var sv=localStorage.getItem("at");if(sv){var p=sv.split(":");ah=Number(p[0]);am=Number(p[1]);tb.innerText=sv}
+  var sd=localStorage.getItem("dt");if(sd){var q=sd.split("-");ty=Number(q[0]);tmo=Number(q[1]);tda=Number(q[2])}
+  var st=localStorage.getItem("mt");if(st)mm.innerText=st;
+}catch(e){}
+function opM(){sh.value=ah;sm.value=am;mdw.style.display="flex"}
+function svM(){ah=Number(sh.value);am=Number(sm.value);var s=(ah<10?"0":"")+ah+":"+(am<10?"0":"")+am;tb.innerText=s;mdw.style.display="none";try{localStorage.setItem("at",s)}catch(e){}}
+function opD(){dy.value=ty;dm.value=tmo;dd2.value=tda;itx.value=mm.innerText;mdd.style.display="flex"}
+function svD(){ty=Number(dy.value);tmo=Number(dm.value);tda=Number(dd2.value);mm.innerText=itx.value;mdd.style.display="none";try{localStorage.setItem("dt",ty+"-"+tmo+"-"+tda);localStorage.setItem("mt",itx.value)}catch(e){}u()}
+function fw(){
+  var x=new XMLHttpRequest();
+  x.open(String.fromCharCode(71,69,84),String.fromCharCode(104,116,116,112,58,47,47,119,116,116,114,46,105,110,47,71,111,121,97,110,103,63,102,111,114,109,97,116,61,106,49),true);
+  x.onload=function(){if(x.status==200){try{var j=JSON.parse(x.responseText),c=j.current_condition[0];wt=String.fromCharCode(32,50724,45720,32,44256,50577,49884,32,44592,50728,51008,32)+c.temp_C+String.fromCharCode(46020,44,32,49845,46020,45716,32)+c.humidity+String.fromCharCode(54532,47196,51077,45768,45796,46)}catch(e){}}};
+  x.send();
+}
+fw();setInterval(fw,3600000);
+function pNote(f){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.25,ac.currentTime+0.05);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+1.4);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.45)}
+function stM(){if(pl)return;pl=1;ni=0;vb.innerText="STOP";vb.style.color="#ff9f0a";pNote(nt[0]);tm=setInterval(function(){ni=(ni+1)%nt.length;pNote(nt[ni])},650)}
+function spM(){pl=0;if(tm)clearInterval(tm);vb.innerText="BRIEFING";vb.style.color="#96969b"}
+function btn(){if(pl){spM();return}if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();spk()}
+function spk(){
+  if(!window.speechSynthesis){stM();return}
+  var d=new Date();
+  var m1=String.fromCharCode(51339,51008,32,50500,52840,51077,45768,45796,46,32,54788,51116,32)+d.getHours()+String.fromCharCode(49884,32)+d.getMinutes()+String.fromCharCode(48516,51077,45768,45796,46)+wt+String.fromCharCode(32,50724,45720,46020,32,54665,48373,54620,32,54616,47336,32,48372,45236,49464,50836,46);
+  var u=new SpeechSynthesisUtterance(m1);
+  u.lang="ko-KR";
+  u.rate=0.95;
+  u.onend=function(){stM()};
+  u.onerror=function(){stM()};
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+function stP(){
+  if(pt)clearInterval(pt);
+  pt=setInterval(function(){
+    if(md&&ps.length>1){
+      im.style.opacity=0;
+      setTimeout(function(){
+        ix=(ix+1)%ps.length;
+        im.onload=function(){im.style.opacity=1};
+        im.src=ps[ix];
+      },950);
+    }
+  },10000);
+}
+function tg(){if(ps.length==0){fi.value="";fi.click();return}md=1-md;pf.style.display=md?"flex":"none"}
+function ld(f){
+  if(!f||!f.length)return;
+  if(pt)clearInterval(pt);
+  ps=[];ix=0;md=1;pf.style.display="flex";
+  var arr=Array.prototype.slice.call(f),idx=0;
+  function nxt(){
+    if(idx>=arr.length){if(ps.length>1)stP();return}
+    var r=new FileReader();
+    r.onload=function(e){
+      ps.push(e.target.result);
+      if(ps.length==1){im.style.opacity=1;im.src=ps[0]}
+      nxt();
+    };
+    r.onerror=function(){nxt()};
+    r.readAsDataURL(arr[idx++]);
+  }
+  nxt();
+}
+function u(){var d=new Date(),h=d.getHours(),m=d.getMinutes();if(h==ah&&m==am&&!sp){sp=1;spk()}if(m!=am)sp=0;var apv=h>=12?"PM":"AM";ap.innerText=apv;if(h>12)h-=12;if(h==0)h=12;var hs=(h<10?"0":"")+h,ms=(m<10?"0":"")+m;sc.innerText=apv+" "+hs+":"+ms;if(!lh){lh=hs;ht.innerText=hb.innerText=hs}else if(lh!=hs){ht.innerText=hs;hb.innerText=lh;hft.innerText=lh;hfb.innerText=hs;hc.className="c";void hc.offsetWidth;hc.className="c on";setTimeout(function(){hb.innerText=hs;hc.className="c"},2440);lh=hs}if(!lm){lm=ms;mt.innerText=mb.innerText=ms}else if(lm!=ms){mt.innerText=ms;mb.innerText=lm;mft.innerText=lm;mfb.innerText=ms;mc.className="c";void mc.offsetWidth;mc.className="c on";setTimeout(function(){mb.innerText=ms;mc.className="c"},2440);lm=ms}dt.innerText=d.toDateString();var t=new Date(ty,tmo-1,tda),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()),df=Math.round((t-n)/86400000);dd.innerText=df>0?"D-"+df:(df==0?"D-DAY":"D+"+Math.abs(df))}
+setInterval(u,1000);u();
+</script>
+</body>
+</html>

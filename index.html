@@ -25,9 +25,9 @@ body{background:#000;color:#ebebeb;font-family:sans-serif;display:flex;flex-dire
 @keyframes b{to{transform:rotateX(0deg)}}
 .ap{position:absolute;top:2.6vw;left:3vw;font-size:3.6vw;color:#a0a0a5;z-index:5}
 .dt{margin-top:4vh;font-size:4.4vw;color:#a0a0a5;line-height:1}
-.vr{width:92.5vw;margin:2.2vw 0;display:flex;justify-content:flex-end;gap:1.5vw;align-items:center}
+.vr{width:92.5vw;margin:2.2vw 0;display:flex;justify-content:space-between;gap:1.5vw;align-items:center}
 .vb{background:#18181a;color:#96969b;padding:0.7vw 2.2vw;border-radius:1.4vw;font-size:2.6vw;letter-spacing:1px}
-.sub{margin:0;display:flex;gap:2.5vw;align-items:center;font-size:4.3vw;color:#c8c8cd;line-height:1}
+.sub{width:92.5vw;margin:0;display:flex;gap:2.5vw;align-items:center;justify-content:center;font-size:4.3vw;color:#c8c8cd;line-height:1}
 .dd{background:#202024;color:#ff9f0a;padding:0.7vw 2.4vw;border-radius:1.6vw;font-weight:700}
 .pf{position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;z-index:20;display:none;justify-content:center;align-items:center}
 .pf img{-webkit-transform:translateZ(0);transform:translateZ(0);max-width:100vw;max-height:100vh;object-fit:contain;transition:opacity 1s}
@@ -38,21 +38,26 @@ body{background:#000;color:#ebebeb;font-family:sans-serif;display:flex;flex-dire
 .sel{display:flex;gap:1.5vw;align-items:center;font-size:4.5vw}
 select,input[type=text]{background:#2c2c30;color:#fff;border:none;padding:1.5vw 2.5vw;border-radius:1.5vw;font-size:4vw;font-weight:700;text-align:center}
 .ok{background:#ff9f0a;color:#000;padding:1.5vw 6vw;border-radius:1.5vw;font-size:3.5vw;font-weight:700}
-</style>
+.b.cal{gap:2vw}.b.cal .c{width:32vw;height:36vw;font-size:12vw;letter-spacing:-0.4vw}.b.cal .h,.b.cal .f{width:32vw;height:18vw}.b.cal #dc,.b.cal #dc .h,.b.cal #dc .f{width:24.5vw}.b.cal .t i,.b.cal .ft i,.b.cal .bt i,.b.cal .fb i{height:36vw;line-height:36vw}.b.cal .bt i,.b.cal .fb i{-webkit-transform:translateY(-18vw);transform:translateY(-18vw)}.b.cal .ap{font-size:5.6vw;top:1.8vw;left:2.4vw;font-weight:700}.mc2{display:none;width:92.5vw;background:#18181a;border-radius:3vw;padding:2vw 2.5vw;box-sizing:border-box}.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5vw;font-size:3.5vw;font-weight:700}.mgrid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;width:100%;text-align:center}.mcell,.mhead{width:13.2%;margin:0.54%;box-sizing:border-box;border-radius:1.2vw;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center}.mhead{height:3.6vw;font-size:2.2vw;font-weight:700}.mcell{height:6.6vw;font-size:2.8vw;background:#222226;position:relative}.mcell.sun,.mcell.hol{color:#ff453a;font-weight:700}.mcell.tod{border:1.5px solid #ff9f0a}.hrt{font-size:1.7vw;line-height:1;margin-top:0.2vw;color:#0a84ff}.hnm{font-size:1.4vw;line-height:1;margin-top:0.2vw;color:#ff453a;white-space:nowrap;overflow:hidden;max-width:95%}.evlist{width:75vw;max-height:28vh;overflow-y:auto;display:flex;flex-direction:column;gap:1.2vw}.evitem{display:flex;justify-content:space-between;align-items:center;background:#2c2c30;padding:1.2vw 2vw;border-radius:1.2vw;font-size:2.8vw}.delb{color:#ff453a;font-weight:700;padding:0.5vw 1.5vw}</style>
 </head>
 <body>
 <div class="b">
   <div class="c" id="hc"><span class="ap" id="ap"></span><div class="h t"><i id="ht"></i></div><div class="h bt"><i id="hb"></i></div><div class="f ft"><i id="hft"></i></div><div class="f fb"><i id="hfb"></i></div></div>
   <div class="c" id="mc"><div class="h t"><i id="mt"></i></div><div class="h bt"><i id="mb"></i></div><div class="f ft"><i id="mft"></i></div><div class="f fb"><i id="mfb"></i></div></div>
+  <div class="c" id="dc" style="display:none"><div class="h t"><i id="dt2"></i></div><div class="h bt"><i id="db"></i></div><div class="f ft"><i id="dft"></i></div><div class="f fb"><i id="dfb"></i></div></div>
+</div>
+<div class="mc2" id="mc2">
+  <div class="mh"><span onclick="mvM(-1)" style="padding:0 2vw">&lt;</span><span id="mtitle"></span><span onclick="mvM(1)" style="padding:0 2vw">&gt;</span></div>
+  <div class="mgrid" id="mgrid"></div>
 </div>
 <div class="dt" id="dt"></div>
 <div class="vr">
-  <div class="vb" onclick="tg()">PHOTO</div>
+  <div class="vb" id="cb" onclick="tgC()">CALENDAR</div><div class="vb" id="mb3" onclick="tgM()" style="display:none">MONTH</div><div style="display:flex;gap:1.5vw;align-items:center"><div class="vb" onclick="tg()">PHOTO</div>
   <div class="vb" id="tb" onclick="opM()">07:00</div>
-  <div class="vb" id="vb" onclick="btn()">BRIEFING</div>
+  <div class="vb" id="vb" onclick="btn()">BRIEFING</div></div>
 </div>
 <div class="sub" onclick="opD()">
-  <span class="dd" id="dd"></span>
+  <span class="dd" id="dd" style="flex-shrink:0"></span>
   <span id="mm">2027 NEW YEAR - GOOD DAY</span>
 </div>
 <div class="pf" id="pf" onclick="tg()">
@@ -68,9 +73,10 @@ select,input[type=text]{background:#2c2c30;color:#fff;border:none;padding:1.5vw 
 </div>
 <div class="md" id="mdd">
   <div class="mbx">
-    <div class="sel"><select id="dy"></select><select id="dm"></select><select id="dd2"></select></div>
-    <input type="text" id="itx">
-    <div class="ok" onclick="svD()">OK</div>
+    <div class="evlist" id="evl"></div>
+    <div class="sel"><select id="dy"></select><select id="dm"></select><select id="dd2"></select><select id="drp"><option value="1">매년</option><option value="0">1회</option></select></div>
+    <div class="sel"><input type="text" id="itx" placeholder="기념일 문구" style="width:48vw"><div class="ok" onclick="addEv()" style="padding:1.5vw 3vw">추가</div></div>
+    <div class="ok" onclick="mdd.style.display='none'" style="background:#444;color:#fff">닫기</div>
   </div>
 </div>
 <input type="file" id="fi" accept="image/*" multiple style="display:none" onchange="ld(this.files)">
@@ -98,8 +104,8 @@ try{
 }catch(e){}
 function opM(){sh.value=ah;sm.value=am;mdw.style.display="flex"}
 function svM(){ah=Number(sh.value);am=Number(sm.value);var s=(ah<10?"0":"")+ah+":"+(am<10?"0":"")+am;tb.innerText=s;mdw.style.display="none";try{localStorage.setItem("at",s)}catch(e){}}
-function opD(){dy.value=ty;dm.value=tmo;dd2.value=tda;itx.value=mm.innerText;mdd.style.display="flex"}
-function svD(){ty=Number(dy.value);tmo=Number(dm.value);tda=Number(dd2.value);mm.innerText=itx.value;mdd.style.display="none";try{localStorage.setItem("dt",ty+"-"+tmo+"-"+tda);localStorage.setItem("mt",itx.value)}catch(e){}u()}
+
+
 function fw(){
   var x=new XMLHttpRequest();
   x.open(String.fromCharCode(71,69,84),String.fromCharCode(104,116,116,112,115,58,47,47,119,116,116,114,46,105,110,47,71,111,121,97,110,103,63,102,111,114,109,97,116,61,106,49),true);
@@ -169,7 +175,118 @@ function ld(f){
   }
   nxt();
 }
-function u(){var d=new Date(),h=d.getHours(),m=d.getMinutes();if(h==ah&&m==am&&!sp){sp=1;spk()}if(m!=am)sp=0;var apv=h>=12?"PM":"AM";ap.innerText=apv;if(h>12)h-=12;if(h==0)h=12;var hs=(h<10?"0":"")+h,ms=(m<10?"0":"")+m;sc.innerText=apv+" "+hs+":"+ms;if(!lh){lh=hs;ht.innerText=hb.innerText=hs}else if(lh!=hs){ht.innerText=hs;hb.innerText=lh;hft.innerText=lh;hfb.innerText=hs;hc.className="c";void hc.offsetWidth;hc.className="c on";setTimeout(function(){hb.innerText=hs;hc.className="c"},2440);lh=hs}if(!lm){lm=ms;mt.innerText=mb.innerText=ms}else if(lm!=ms){mt.innerText=ms;mb.innerText=lm;mft.innerText=lm;mfb.innerText=ms;mc.className="c";void mc.offsetWidth;mc.className="c on";setTimeout(function(){mb.innerText=ms;mc.className="c"},2440);lm=ms}dt.innerText=d.toDateString();var t=new Date(ty,tmo-1,tda),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()),df=Math.round((t-n)/86400000);dd.innerText=df>0?"D-"+df:(df==0?"D-DAY":"D+"+Math.abs(df))}
+var cm=0,ds=["SUN","MON","TUE","WED","THU","FRI","SAT"],ms2=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+var evs=[],vm=0,vy=new Date().getFullYear(),vmo=new Date().getMonth();
+try{var sev=localStorage.getItem("evs");if(sev)evs=JSON.parse(sev)}catch(e){}
+if(!evs.length){evs=[{y:ty,m:tmo,d:tda,t:mm.innerText,r:0}]}
+function svEv(){try{localStorage.setItem("evs",JSON.stringify(evs))}catch(e){}}
+function getHol(y,m,d){
+  var k=(m<10?"0":"")+m+"-"+(d<10?"0":"")+d;
+  var fx={"01-01":"신정","03-01":"삼일절","05-05":"어린이날","06-06":"현충일","08-15":"광복절","10-03":"개천절","10-09":"한글날","12-25":"성탄절"};
+  if(fx[k])return fx[k];
+  var sp={"2026-02-16":"설연휴","2026-02-17":"설날","2026-02-18":"설연휴","2026-05-24":"부처님오신날","2026-09-24":"추석연휴","2026-09-25":"추석","2026-09-26":"추석연휴","2027-02-06":"설연휴","2027-02-07":"설날","2027-02-08":"설연휴","2027-05-13":"부처님오신날","2027-09-14":"추석연휴","2027-09-15":"추석","2027-09-16":"추석연휴","2028-01-26":"설연휴","2028-01-27":"설날","2028-01-28":"설연휴","2028-05-02":"부처님오신날","2028-10-02":"추석연휴","2028-10-03":"추석","2028-10-04":"추석연휴"};
+  return sp[y+"-"+k]||"";
+}
+function hasEv(y,m,d){
+  for(var i=0;i<evs.length;i++){
+    if(evs[i].m==m&&evs[i].d==d&&(evs[i].r==1||evs[i].y==y))return 1;
+  }
+  return 0;
+}
+function opD(py,pm,pd){
+  var now=new Date();
+  dy.value=py||now.getFullYear();dm.value=pm||(now.getMonth()+1);dd2.value=pd||now.getDate();itx.value="";
+  rnEv();mdd.style.display="flex";
+}
+function rnEv(){
+  evl.innerHTML="";
+  for(var i=0;i<evs.length;i++){
+    var e=evs[i],div=document.createElement("div");div.className="evitem";
+    div.innerHTML="<span>"+(e.r?"[매년] ":e.y+".")+e.m+"."+e.d+" - "+e.t+"</span><span class='delb' onclick='dlEv("+i+")'>삭제</span>";
+    evl.appendChild(div);
+  }
+}
+function addEv(){
+  if(!itx.value)return;
+  var ny=Number(dy.value),nm=Number(dm.value),nd=Number(dd2.value),nr=Number(drp.value);
+  for(var i=evs.length-1;i>=0;i--){
+    if(evs[i].m==nm&&evs[i].d==nd&&(evs[i].r==1||evs[i].y==ny))evs.splice(i,1);
+  }
+  evs.push({y:ny,m:nm,d:nd,t:itx.value,r:nr});
+  svEv();rnEv();itx.value="";if(vm)rnCal();u();
+}
+function dlEv(i){evs.splice(i,1);svEv();rnEv();if(vm)rnCal();u()}
+function tgC(){
+  cm=1-cm;vm=0;mc2.style.display="none";mb3.innerText="MONTH";
+  var bx=document.querySelector(".b");
+  if(cm){bx.style.display="flex";bx.className="b cal";dc.style.display="block";cb.innerText="CLOCK";mb3.style.display="block"}
+  else{bx.style.display="flex";bx.className="b";dc.style.display="none";cb.innerText="CALENDAR";mb3.style.display="none"}
+  u();
+}
+function tgM(){
+  vm=1-vm;var bx=document.querySelector(".b");
+  if(vm){var d=new Date();vy=d.getFullYear();vmo=d.getMonth();bx.style.display="none";mc2.style.display="block";mb3.innerText="DAY";rnCal()}
+  else{bx.style.display="flex";mc2.style.display="none";mb3.innerText="MONTH"}
+}
+function mvM(dir){vmo+=dir;if(vmo<0){vmo=11;vy--}if(vmo>11){vmo=0;vy++}rnCal()}
+function rnCal(){
+  mtitle.innerText=vy+". "+(vmo+1);
+  mgrid.innerHTML="";
+  var wds=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+  for(var w=0;w<7;w++){var hd=document.createElement("div");hd.className="mhead";hd.style.color=w==0?"#ff453a":"#888";hd.innerText=wds[w];mgrid.appendChild(hd)}
+  var f1=new Date(vy,vmo,1).getDay(),last=new Date(vy,vmo+1,0).getDate(),now=new Date();
+  for(var b=0;b<f1;b++){var eb=document.createElement("div");eb.className="mcell";eb.style.background="transparent";mgrid.appendChild(eb)}
+  for(var d=1;d<=last;d++){
+    var c=document.createElement("div");c.className="mcell";
+    var dow=(f1+d-1)%7,hn=getHol(vy,vmo+1,d);
+    if(dow==0||hn)c.className+=" sun";
+    if(vy==now.getFullYear()&&vmo==now.getMonth()&&d==now.getDate())c.className+=" tod";
+    var subH="";
+    if(hn)subH+="<span class='hnm'>"+hn+"</span>";
+    if(hasEv(vy,vmo+1,d))subH+="<span class='hrt'>&#9829;</span>";
+    c.innerHTML="<span>"+d+"</span>"+subH;
+    (function(day){c.onclick=function(){opD(vy,vmo+1,day)}})(d);
+    mgrid.appendChild(c);
+  }
+}
+function getNxt(){
+  if(!evs.length)return null;
+  var now=new Date(),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),best=null,minD=999999;
+  for(var i=0;i<evs.length;i++){
+    var e=evs[i],t=new Date(e.r?now.getFullYear():e.y,e.m-1,e.d);
+    if(e.r&&t<td)t=new Date(now.getFullYear()+1,e.m-1,e.d);
+    var df=Math.round((t-td)/86400000);
+    if(df>=0&&df<minD){minD=df;best={df:df,t:e.t}}
+  }
+  if(!best){
+    var e0=evs[0],t0=new Date(e0.y,e0.m-1,e0.d);
+    best={df:Math.round((t0-td)/86400000),t:e0.t};
+  }
+  return best;
+}
+function u(){
+  var d=new Date(),h=d.getHours(),m=d.getMinutes();
+  if(h==ah&&m==am&&!sp){sp=1;spk()}if(m!=am)sp=0;
+  var apv=h>=12?"PM":"AM";
+  if(h>12)h-=12;if(h==0)h=12;
+  var hs=(h<10?"0":"")+h,ms=(m<10?"0":"")+m;
+  sc.innerText=apv+" "+hs+":"+ms;
+  if(cm){
+    ap.innerText=d.getFullYear();
+    var w1=ds[d.getDay()],w2=ms2[d.getMonth()],w3=(d.getDate()<10?"0":"")+d.getDate();
+    ht.innerText=hb.innerText=w1;mt.innerText=mb.innerText=w2;dt2.innerText=db.innerText=w3;
+    dt.innerText=apv+" "+hs+":"+ms;
+    lh=0;lm=0;
+  }else{
+    ap.innerText=apv;
+    if(!lh){lh=hs;ht.innerText=hb.innerText=hs}else if(lh!=hs){ht.innerText=hs;hb.innerText=lh;hft.innerText=lh;hfb.innerText=hs;hc.className="c";void hc.offsetWidth;hc.className="c on";setTimeout(function(){hb.innerText=hs;hc.className="c"},2440);lh=hs}
+    if(!lm){lm=ms;mt.innerText=mb.innerText=ms}else if(lm!=ms){mt.innerText=ms;mb.innerText=lm;mft.innerText=lm;mfb.innerText=ms;mc.className="c";void mc.offsetWidth;mc.className="c on";setTimeout(function(){mb.innerText=ms;mc.className="c"},2440);lm=ms}
+    dt.innerText=d.toDateString();
+  }
+  var nx=getNxt();
+  if(nx){dd.innerText=nx.df>0?"D-"+nx.df:(nx.df==0?"D-DAY":"D+"+Math.abs(nx.df));mm.innerText=nx.t}
+  else{dd.innerText="D-DAY";mm.innerText="일정을 등록하세요"}
+}
 setInterval(u,1000);u();
 </script>
 </body>

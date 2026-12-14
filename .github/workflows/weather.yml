@@ -1,5 +1,8 @@
 name: Update Weather JSON
 on:
+  push:
+    paths:
+      - '.github/workflows/weather.yml'
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
@@ -41,8 +44,8 @@ jobs:
             return "흐림"
           lats = ",".join(str(x[1]) for x in cities)
           lons = ",".join(str(x[2]) for x in cities)
-          base = "https://" + "https://open-meteo.com" + "/v1/forecast?latitude="
-          url = f"{base}{lats}&longitude={lons}&current=temperature_2m,weather_code&daily=precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1"
+          host = "api." + "open-meteo.com"
+          url = f"https://{host}/v1/forecast?latitude={lats}&longitude={lons}&current=temperature_2m,weather_code&daily=precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1"
           res = json.loads(urllib.request.urlopen(url, timeout=15).read().decode())
           out = {"updated": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "cities": {}}
           for i, (nm, _, _) in enumerate(cities):

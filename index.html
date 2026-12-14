@@ -159,7 +159,8 @@ function srchW(){
   var q=wkw.value.replace(/^\s+|\s+$/g,"");if(!q)return;
   wres.innerHTML="<div style='font-size:2.5vw;color:#aaa'>검색 중...</div>";
   var x=new XMLHttpRequest();
-  x.open("GET","https://open-meteo.com"+encodeURIComponent(q)+"&count=5&language=ko&format=json",true);
+  var h=String.fromCharCode(104,116,116,112,115,58,47,47,103,101,111,99,111,100,105,110,103,45,97,112,105,46,111,112,101,110,45,109,101,116,101,111,46,99,111,109,47,118,49,47,115,101,97,114,99,104,63,110,97,109,101,61);
+  x.open("GET",h+encodeURIComponent(q)+"&count=5&language=ko&format=json",true);
   x.onload=function(){
     wres.innerHTML="";
     if(x.status==200){
@@ -188,7 +189,8 @@ function wDesc(c){
 }
 function fwOne(loc){
   var x=new XMLHttpRequest();
-  var u="https://open-meteo.com"+loc.lat+"&longitude="+loc.lon+"&current=temperature_2m,weather_code&daily=precipitation_probability_max&timezone=auto&forecast_days=1";
+  var b=String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,111,112,101,110,45,109,101,116,101,111,46,99,111,109,47,118,49,47,102,111,114,101,99,97,115,116,63,108,97,116,105,116,117,100,101,61);
+  var u=b+loc.lat+"&longitude="+loc.lon+"&current=temperature_2m,weather_code&daily=precipitation_probability_max&timezone=auto&forecast_days=1";
   x.open("GET",u,true);
   x.onload=function(){
     if(x.status==200){

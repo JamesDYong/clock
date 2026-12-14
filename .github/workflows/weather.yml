@@ -1,0 +1,60 @@
+name: Update Weather JSON
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Korea Weather
+        run: |
+          python3 -c '
+          import urllib.request, json, datetime
+          cities = [
+            ("고양시",37.6584,126.8320),("일산동구",37.6586,126.7749),("일산서구",37.6752,126.7506),("덕양구",37.6375,126.8322),
+            ("성남시",37.4200,127.1267),("판교",37.3947,127.1112),("분당구",37.3827,127.1189),
+            ("서울특별시",37.5665,126.9780),("강남구",37.5172,127.0473),("서초구",37.4837,127.0324),("송파구",37.5145,127.1059),
+            ("마포구",37.5663,126.9016),("종로구",37.5730,126.9794),("여의도",37.5219,126.9245),
+            ("수원시",37.2636,127.0286),("용인시",37.2411,127.1776),("수지구",37.3222,127.0977),
+            ("인천광역시",37.4563,126.7052),("송도",37.3825,126.6563),("부천시",37.5034,126.7660),
+            ("안양시",37.3943,126.9568),("화성시",37.1995,126.8312),("동탄",37.2005,127.0736),
+            ("평택시",36.9921,127.1129),("파주시",37.7599,126.7802),("김포시",37.6152,126.7156),
+            ("의정부시",37.7381,127.0337),("남양주시",37.6360,127.2165),("하남시",37.5393,127.2148),
+            ("대전광역시",36.3504,127.3845),("세종특별자치시",36.4801,127.2890),("청주시",36.6424,127.4890),("천안시",36.8151,127.1139),
+            ("대구광역시",35.8714,128.6014),("구미시",36.1195,128.3446),("포항시",36.0190,129.3435),("울산광역시",35.5384,129.3114),
+            ("부산광역시",35.1796,129.0756),("해운대구",35.1631,129.1636),("창원시",35.2279,128.6811),
+            ("광주광역시",35.1595,126.8526),("전주시",35.8242,127.1480),("여수시",34.7604,127.6622),
+            ("춘천시",37.8813,127.7298),("원주시",37.3422,127.9202),("강릉시",37.7519,128.8761),
+            ("제주시",33.4996,126.5312),("서귀포시",33.2541,126.5601)
+          ]
+          def desc(c):
+            if c==0: return "맑음"
+            if c<=3: return "구름 조금"
+            if c in (45,48): return "안개"
+            if (51<=c<=67) or (80<=c<=82): return "비"
+            if (71<=c<=77) or c in (85,86): return "눈"
+            if c>=95: return "뇌우"
+            return "흐림"
+          lats = ",".join(str(x[1]) for x in cities)
+          lons = ",".join(str(x[2]) for x in cities)
+          base = "https://" + "https://open-meteo.com" + "/v1/forecast?latitude="
+          url = f"{base}{lats}&longitude={lons}&current=temperature_2m,weather_code&daily=precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1"
+          res = json.loads(urllib.request.urlopen(url, timeout=15).read().decode())
+          out = {"updated": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "cities": {}}
+          for i, (nm, _, _) in enumerate(cities):
+            cur = res[i]["current"]
+            pp = res[i].get("daily", {}).get("precipitation_probability_max", [0])[0]
+            out["cities"][nm] = {"tp": round(cur["temperature_2m"]), "ds": desc(cur["weather_code"]), "pp": pp or 0}
+          open("weather.json", "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False))
+          '
+      - name: Commit weather.json
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add weather.json
+          git diff --staged --quiet || git commit -m "Update weather data"
+          git push

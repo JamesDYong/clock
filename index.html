@@ -171,7 +171,7 @@ function rnWL(){
   wlist.innerHTML="";
   for(var i=0;i<wLocs.length;i++){
     var nm=wLocs[i].name,d=wData[nm];
-    var st=d?(" ("+d.tp+"도, "+d.ds+")"):" (날씨 수신 대기)";
+    var st=d?(" ("+d.tp+"도, "+d.ds+")"):" (날씨 수신 대기" + (wErr?": "+wErr:"") + ")";
     var div=document.createElement("div");div.className="evitem";
     div.innerHTML="<span>"+(i+1)+". "+nm+st+"</span><span class='delb' onclick='delWL("+i+")'>삭제</span>";
     wlist.appendChild(div);
@@ -221,59 +221,35 @@ function srchW(){
   x.onerror=x.ontimeout=function(){wres.innerHTML="<div style='font-size:2.4vw;color:#ff453a'>구형 기기 보안 제한: 주요 시·군·구 이름으로 검색하세요.</div>"};
   x.send();
 }
-function wDesc(c){
-  if(c==0)return"맑음";if(c<=3)return"구름 조금";if(c==45||c==48)return"안개";
-  if((c>=51&&c<=67)||(c>=80&&c<=82))return"비";if((c>=71&&c<=77)||c==85||c==86)return"눈";
-  if(c>=95)return"뇌우";return"흐림";
-}
-function symDesc(sym){
-  if(!sym)return"맑음";
-  if(sym.indexOf("rain")!=-1||sym.indexOf("sleet")!=-1)return"비";
-  if(sym.indexOf("snow")!=-1)return"눈";
-  if(sym.indexOf("thunder")!=-1)return"뇌우";
-  if(sym.indexOf("fog")!=-1)return"안개";
-  if(sym.indexOf("partlycloudy")!=-1||sym.indexOf("fair")!=-1)return"구름 조금";
-  if(sym.indexOf("cloudy")!=-1)return"흐림";
-  return"맑음";
-}
-function fwMetNo(loc){
-  var x=new XMLHttpRequest();
-  var b=String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,109,101,116,46,110,111,47,119,101,97,116,104,101,114,97,112,105,47,108,111,99,97,116,105,111,110,102,111,114,101,99,97,115,116,47,50,46,48,47,99,111,109,112,97,99,116,63,108,97,116,61);
-  x.open("GET",b+loc.lat+"&lon="+loc.lon,true);
-  x.timeout=5000;
-  x.onload=function(){
-    if(x.status==200){
-      try{
-        var j=JSON.parse(x.responseText),ts=j.properties.timeseries[0].data;
-        var tp=Math.round(ts.instant.details.air_temperature);
-        var sym=ts.next_1_hours?ts.next_1_hours.summary.symbol_code:(ts.next_6_hours?ts.next_6_hours.summary.symbol_code:"");
-        var amt=(ts.next_6_hours&&ts.next_6_hours.details)?ts.next_6_hours.details.precipitation_amount:0;
-        wData[loc.name]={tp:tp,ds:symDesc(sym),pp:(amt>=0.2?80:0)};
-        if(mdw2.style.display=="flex")rnWL();
-      }catch(e){}
-    }
-  };
-  x.send();
+var wErr="";
+function wwoDesc(c){
+  c=Number(c);
+  if(c==113)return"맑음";if(c==116)return"구름 조금";if(c==119||c==122)return"흐림";
+  if(c==143||c==248||c==260)return"안개";
+  if(c==200||c>=386)return"뇌우";
+  if((c>=179&&c<=230)||(c>=317&&c<=338)||(c>=362&&c<=377))return"눈";
+  if(c>=176)return"비";return"맑음";
 }
 function fwOne(loc){
   var x=new XMLHttpRequest();
-  var b=String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,111,112,101,110,45,109,101,116,101,111,46,99,111,109,47,118,49,47,102,111,114,101,99,97,115,116,63,108,97,116,105,116,117,100,101,61);
-  var u=b+loc.lat+"&longitude="+loc.lon+"&current=temperature_2m,weather_code&daily=precipitation_probability_max&timezone=auto&forecast_days=1";
-  x.open("GET",u,true);
-  x.timeout=3500;
+  var b=String.fromCharCode(104,116,116,112,115,58,47,47,119,116,116,114,46,105,110,47);
+  x.open("GET",b+loc.lat+","+loc.lon+"?format=j1",true);
+  x.timeout=6000;
   x.onload=function(){
     if(x.status==200){
       try{
-        var j=JSON.parse(x.responseText),tp=Math.round(j.current.temperature_2m),wc=j.current.weather_code;
-        var pp=(j.daily&&j.daily.precipitation_probability_max)?j.daily.precipitation_probability_max[0]:0;
-        wData[loc.name]={tp:tp,ds:wDesc(wc),pp:pp};
+        var j=JSON.parse(x.responseText),cc=j.current_condition[0];
+        var tp=Math.round(Number(cc.temp_C)),ds=wwoDesc(cc.weatherCode);
+        var pp=(j.weather&&j.weather[0]&&j.weather[0].hourly)?Number(j.weather[0].hourly[0].chanceofrain||0):0;
+        wData[loc.name]={tp:tp,ds:ds,pp:pp};wErr="";
         if(mdw2.style.display=="flex")rnWL();
         return;
-      }catch(e){}
-    }
-    fwMetNo(loc);
+      }catch(e){wErr="파싱오류"}
+    }else{wErr="HTTP "+x.status}
+    if(mdw2.style.display=="flex")rnWL();
   };
-  x.onerror=x.ontimeout=function(){fwMetNo(loc)};
+  x.onerror=function(){wErr="SSL/네트워크 차단";if(mdw2.style.display=="flex")rnWL()};
+  x.ontimeout=function(){wErr="응답시간초과";if(mdw2.style.display=="flex")rnWL()};
   x.send();
 }
 function fwAll(){for(var i=0;i<wLocs.length;i++)fwOne(wLocs[i])}

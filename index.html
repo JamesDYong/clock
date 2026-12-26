@@ -81,7 +81,15 @@ select,input[type=text]{background:#2c2c30;color:#fff;border:none;padding:1.5vw 
 </div>
 <div class="md" id="mdw2">
   <div class="mbx" style="max-height:88vh;overflow-y:auto">
-    <div style="font-size:3.2vw;font-weight:700;color:#ff9f0a">날씨 지역 & 데이터 백업 설정</div>
+    <div style="font-size:3.2vw;font-weight:700;color:#ff9f0a">HomeView 설정</div>
+    <div class="sel" style="width:75vw;justify-content:space-between;-webkit-justify-content:space-between">
+      <label for="clockFormatSelect" style="font-size:3vw;color:#dcdce1">시간 표시 형식</label>
+      <select id="clockFormatSelect" onchange="setClockFormat(this.value);u()" style="font-size:3.2vw">
+        <option value="12">12시간 (AM/PM)</option>
+        <option value="24">24시간</option>
+      </select>
+    </div>
+    <div style="font-size:2.4vw;color:#aaa;width:75vw;text-align:left">날씨 지역 설정</div>
     <div class="sel"><input type="text" id="wkw" placeholder="지역명 (예: 고양, 성남)" style="width:45vw"><div class="ok" onclick="srchW()" style="padding:1.5vw 3vw">검색</div></div>
     <div class="evlist" id="wres" style="max-height:14vh"></div>
     <div style="font-size:2.4vw;color:#aaa;width:75vw;text-align:left">등록된 날씨 지역 (최소 1개 유지)</div>
@@ -98,6 +106,32 @@ select,input[type=text]{background:#2c2c30;color:#fff;border:none;padding:1.5vw 
 <input type="file" id="fi" accept="image/*" multiple style="display:none" onchange="ld(this.files)">
 <script>
 var lh=0,lm=0,ps=[],ix=0,md=0,sp=0,wt="",ac=null,tm=null,pt=null,pl=0,ah=7,am=0,ty=2027,tmo=1,tda=1,nt=[330,294,262,247,220,196,220,247,330,392,440,392,349,330,294,330],ni=0;
+// Display-only preference. Alarm scheduling continues to use 0–23 hours.
+var clockFormat="12",hourFlipTimer=null,minuteFlipTimer=null;
+try{if(localStorage.getItem("hv_clock_format")==="24")clockFormat="24"}catch(e){}
+function clockParts(h,m,format){
+  var period="";
+  if(format!=="24"){
+    period=h>=12?"PM":"AM";
+    h=h%12||12;
+  }
+  var hs=(h<10?"0":"")+h,ms=(m<10?"0":"")+m;
+  return {hour:hs,minute:ms,period:period,text:(period?period+" ":"")+hs+":"+ms};
+}
+function setClockFormat(value){
+  if(value!=="12"&&value!=="24")return;
+  var changed=clockFormat!==value;
+  clockFormat=value;
+  try{localStorage.setItem("hv_clock_format",value)}catch(e){}
+  document.getElementById("clockFormatSelect").value=value;
+  if(changed){
+    if(hourFlipTimer!==null)clearTimeout(hourFlipTimer);
+    if(minuteFlipTimer!==null)clearTimeout(minuteFlipTimer);
+    hourFlipTimer=minuteFlipTimer=null;
+    hc.className="c";mc.className="c";
+    lh=0;lm=0;
+  }
+}
 function mkO(el,s,e){for(var i=s;i<=e;i++){var o=document.createElement("option");o.value=i;o.text=(i<10?"0":"")+i;el.appendChild(o)}}
 mkO(sh,0,23);mkO(sm,0,59);mkO(dy,2026,2035);mkO(dm,1,12);mkO(dd2,1,31);
 try{
@@ -133,7 +167,7 @@ function unlk(){
   audOk=1;if(aud_tip)aud_tip.style.display="none";
 }
 function expJ(){
-  var obj={at:localStorage.getItem("at")||"07:00",evs:evs,wlocs:wLocs};
+  var obj={at:localStorage.getItem("at")||"07:00",evs:evs,wlocs:wLocs,clockFormat:clockFormat};
   jbox.value=JSON.stringify(obj);jbox.select();
 }
 function impJ(){
@@ -142,10 +176,11 @@ function impJ(){
     if(obj.at){localStorage.setItem("at",obj.at);var p=obj.at.split(":");ah=Number(p[0]);am=Number(p[1]);tb.innerText=obj.at}
     if(obj.evs&&obj.evs.length){evs=obj.evs;svEv();if(vm)rnCal()}
     if(obj.wlocs&&obj.wlocs.length){wLocs=obj.wlocs;svWL();rnWL();fwAll()}
+    if(obj.clockFormat==="12"||obj.clockFormat==="24")setClockFormat(obj.clockFormat);
     u();alert("복원 완료!");
   }catch(e){alert("올바른 JSON 백업 코드를 붙여넣으세요.")}
 }
-function opW(){wres.innerHTML="";wkw.value="";jbox.value="";rnWL();mdw2.style.display="flex"}
+function opW(){wres.innerHTML="";wkw.value="";jbox.value="";document.getElementById("clockFormatSelect").value=clockFormat;rnWL();mdw2.style.display="flex"}
 var kCities=[
   {n:"고양시 (경기도)",la:37.6584,lo:126.8320},{n:"일산동구 (고양시)",la:37.6586,lo:126.7749},{n:"일산서구 (고양시)",la:37.6752,lo:126.7506},{n:"덕양구 (고양시)",la:37.6375,lo:126.8322},
   {n:"성남시 (경기도)",la:37.4200,lo:127.1267},{n:"판교 (성남시 분당구)",la:37.3947,lo:127.1112},{n:"분당구 (성남시)",la:37.3827,lo:127.1189},
@@ -413,20 +448,18 @@ function getNxt(){
 function u(){
   var d=new Date(),h=d.getHours(),m=d.getMinutes();
   if(h==ah&&m==am&&!sp){sp=1;spk()}if(m!=am)sp=0;
-  var apv=h>=12?"PM":"AM";
-  if(h>12)h-=12;if(h==0)h=12;
-  var hs=(h<10?"0":"")+h,ms=(m<10?"0":"")+m;
-  sc.innerText=apv+" "+hs+":"+ms;
+  var clock=clockParts(h,m,clockFormat),hs=clock.hour,ms=clock.minute;
+  sc.innerText=clock.text;
   if(cm){
     ap.innerText=d.getFullYear();
     var w1=ds[d.getDay()],w2=ms2[d.getMonth()],w3=(d.getDate()<10?"0":"")+d.getDate();
     ht.innerText=hb.innerText=w1;mt.innerText=mb.innerText=w2;dt2.innerText=db.innerText=w3;
-    dt.innerText=apv+" "+hs+":"+ms;
+    dt.innerText=clock.text;
     lh=0;lm=0;
   }else{
-    ap.innerText=apv;
-    if(!lh){lh=hs;ht.innerText=hb.innerText=hs}else if(lh!=hs){ht.innerText=hs;hb.innerText=lh;hft.innerText=lh;hfb.innerText=hs;hc.className="c";void hc.offsetWidth;hc.className="c on";setTimeout(function(){hb.innerText=hs;hc.className="c"},2440);lh=hs}
-    if(!lm){lm=ms;mt.innerText=mb.innerText=ms}else if(lm!=ms){mt.innerText=ms;mb.innerText=lm;mft.innerText=lm;mfb.innerText=ms;mc.className="c";void mc.offsetWidth;mc.className="c on";setTimeout(function(){mb.innerText=ms;mc.className="c"},2440);lm=ms}
+    ap.innerText=clock.period;
+    if(!lh){lh=hs;ht.innerText=hb.innerText=hs}else if(lh!=hs){ht.innerText=hs;hb.innerText=lh;hft.innerText=lh;hfb.innerText=hs;hc.className="c";void hc.offsetWidth;hc.className="c on";hourFlipTimer=setTimeout(function(){hb.innerText=hs;hc.className="c";hourFlipTimer=null},2440);lh=hs}
+    if(!lm){lm=ms;mt.innerText=mb.innerText=ms}else if(lm!=ms){mt.innerText=ms;mb.innerText=lm;mft.innerText=lm;mfb.innerText=ms;mc.className="c";void mc.offsetWidth;mc.className="c on";minuteFlipTimer=setTimeout(function(){mb.innerText=ms;mc.className="c";minuteFlipTimer=null},2440);lm=ms}
     dt.innerText=d.toDateString();
   }
   var nx=getNxt();
